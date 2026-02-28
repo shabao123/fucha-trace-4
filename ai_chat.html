@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI智能客服 - 泾阳茯茶</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+        body{background:#f5f5f5}
+        .chat-container{max-width:750px;margin:0 auto;background:#fff;height:100vh;display:flex;flex-direction:column}
+        .chat-header{background:#2E7D32;color:#fff;padding:16px;text-align:center}
+        .chat-header h2{font-size:18px}
+        .chat-header p{font-size:12px;margin-top:4px}
+        .chat-body{flex:1;padding:16px;overflow-y:auto;background:#f9f9f9}
+        .msg{margin-bottom:12px;max-width:75%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.5}
+        .msg-user{background:#2E7D32;color:#fff;margin-left:auto}
+        .msg-ai{background:#fff;color:#333;margin-right:auto;border:1px solid #ddd}
+        .chat-footer{display:flex;padding:10px;border-top:1px solid #eee}
+        #input{flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:20px;outline:0}
+        #send{margin-left:8px;padding:0 16px;background:#2E7D32;color:#fff;border:none;border-radius:20px;cursor: pointer}
+        .back{text-align:center;margin:8px}
+        .back a{color:#2E7D32;font-size:14px;text-decoration:none}
+    </style>
+</head>
+<body>
+<div class="chat-container">
+    <div class="chat-header">
+        <h2>🤖 泾阳茯茶 AI 智能客服</h2>
+        <p>您可以问我：真伪、冲泡、保存、溯源、金花、功效、口感</p>
+    </div>
+    <div class="back">
+        <a href="fucha.html">← 返回溯源页面</a>
+    </div>
+    <div class="chat-body" id="chatBody">
+        <div class="msg msg-ai">您好，我是泾阳茯茶AI客服，有什么可以帮您？</div>
+    </div>
+    <div class="chat-footer">
+        <input type="text" id="input" placeholder="请输入问题...">
+        <button id="send">发送</button>
+    </div>
+</div>
+
+<script>
+const chatBody = document.getElementById('chatBody');
+const input = document.getElementById('input');
+const send = document.getElementById('send');
+
+// 添加消息到聊天框
+function addMsg(text,isUser){
+    const div = document.createElement('div');
+    div.className = 'msg ' + (isUser ? 'msg-user' : 'msg-ai');
+    div.innerText = text;
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+// 智能AI回复核心逻辑
+function aiReply(text){
+    text = text.toLowerCase();
+    let ans = "抱歉，我暂时没理解你的问题~ 你可以问我关于泾阳茯茶的：冲泡方法、保存方式、真伪查询、产地、金花、功效、口感等问题哦！";
+
+    // 冲泡 / 怎么喝
+    if(text.includes('泡') || text.includes('喝') || text.includes('冲泡') || text.includes('怎么喝')){
+        ans = "冲泡方法：用100℃沸水，前1-2泡快速洗茶，第3泡开始正式饮用，每泡可浸泡5-10秒，越泡越香醇。";
+    }
+
+    // 保存 / 存放 / 保质期
+    else if(text.includes('保存') || text.includes('存放') || text.includes('保质期') || text.includes('放')){
+        ans = "保存方法：密封、干燥、避光、无异味环境即可，茯茶越存越香，可长期存放，没有严格保质期。";
+    }
+
+    // 正品 / 真伪 / 真假
+    else if(text.includes('正品') || text.includes('真伪') || text.includes('真假') || text.includes('是不是真的')){
+        ans = "您扫描的是官方正品溯源码，此款产品为正宗泾阳茯茶，品质放心！";
+    }
+
+    // 产地 / 哪里产的
+    else if(text.includes('产地') || text.includes('哪里') || text.includes('产自')){
+        ans = "正宗产地：陕西省咸阳市泾阳县，是国家地理标志产品，只有泾阳产的才是正宗茯茶。";
+    }
+
+    // 金花 / 冠突散囊菌
+    else if(text.includes('金花') || text.includes('冠突散囊菌')){
+        ans = "金花是茯茶独有的冠突散囊菌，呈金黄色颗粒，是茯茶的核心品质标志，越多代表品质越好。";
+    }
+
+    // 功效 / 作用 / 好处
+    else if(text.includes('功效') || text.includes('作用') || text.includes('好处') || text.includes('养胃')){
+        ans = "泾阳茯茶属于发酵茶，温和不伤胃，有助解油腻、助消化，适合日常饮用，老少皆宜。";
+    }
+
+    // 口感 / 味道
+    else if(text.includes('口感') || text.includes('味道') || text.includes('好喝吗')){
+        ans = "正宗泾阳茯茶口感醇厚顺滑，带有独特的菌花香，回甘明显，不苦不涩，非常耐泡。";
+    }
+
+    // 价格 / 多少钱
+    else if(text.includes('价格') || text.includes('多少钱') || text.includes('贵吗')){
+        ans = "茯茶价格根据年份、重量、品质不同有所区别，具体可参考商品详情页或咨询线下门店。";
+    }
+
+    // 礼貌问候
+    else if(text.includes('你好') || text.includes('您好') || text.includes('hi') || text.includes('哈喽')){
+        ans = "你好呀！我是泾阳茯茶AI客服，很高兴为你服务😊";
+    }
+
+    // 延迟回复，模拟思考
+    setTimeout(()=>addMsg(ans,false),600);
+}
+
+// 发送按钮点击
+send.onclick = function(){
+    const text = input.value.trim();
+    if(!text) return;
+    addMsg(text,true);
+    input.value='';
+    aiReply(text);
+}
+
+// 回车发送
+input.onkeydown = e=>{if(e.key=='Enter')send.click()}
+</script>
+</body>
+</html>
